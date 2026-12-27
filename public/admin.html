@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — LankaLoom</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body class="admin-body">
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="login-shell">
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="brand-mark"><i data-lucide="layers" width="18" height="18"></i></span>
+        <span>LankaLoom Admin</span>
+      </div>
+      <h1 class="login-title">Sign in to manage</h1>
+      <p class="login-subtitle">Update products, edit storefront text &amp; imagery, and track customer orders.</p>
+
+      <form id="loginForm" class="login-form">
+        <div id="loginError" class="login-error hidden"></div>
+        <label class="field">
+          <span class="field-label">Email Address</span>
+          <input id="loginEmail" type="email" class="input" required autocomplete="username" placeholder="you@domain.com" />
+        </label>
+        <label class="field">
+          <span class="field-label">Password</span>
+          <div class="password-wrap">
+            <input id="loginPassword" type="password" class="input" required autocomplete="current-password" placeholder="Enter your password" />
+            <button id="toggleLoginPw" type="button" class="password-eye" aria-label="Show password">
+              <i data-lucide="eye" width="17" height="17"></i>
+            </button>
+          </div>
+        </label>
+        <button id="loginSubmitBtn" type="submit" class="btn btn-primary btn-lg btn-block">Sign In</button>
+      </form>
+
+      <a href="/" class="login-back-link">
+        <i data-lucide="arrow-left" width="15" height="15"></i>
+        <span>Back to Storefront</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- AUTHENTICATED ADMIN SHELL -->
+  <div id="adminApp" class="admin-shell hidden">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <aside id="adminSidebar" class="admin-sidebar" aria-label="Admin navigation">
+      <div class="sidebar-brand">
+        <a href="/admin" class="sidebar-brand-link">
+          <span class="brand-mark"><i data-lucide="layers" width="18" height="18"></i></span>
+          <span>
+            <span id="sidebarBrandName">LankaLoom</span>
+            <span class="sidebar-brand-sub">Admin Studio</span>
+          </span>
+        </a>
+        <button id="sidebarCloseBtn" type="button" class="icon-btn sidebar-close-btn" aria-label="Close sidebar">
+          <i data-lucide="x" width="20" height="20"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-item active" data-section="overview">
+          <span class="sidebar-item-left"><i data-lucide="layout-dashboard" width="18" height="18"></i>Overview</span>
+        </button>
+        <button type="button" class="sidebar-item" data-section="products">
+          <span class="sidebar-item-left"><i data-lucide="package" width="18" height="18"></i>Products</span>
+          <span id="navProductsCount" class="sidebar-pill">0</span>
+        </button>
+        <button type="button" class="sidebar-item" data-section="pages">
+          <span class="sidebar-item-left"><i data-lucide="file-pen-line" width="18" height="18"></i>Page Details</span>
+        </button>
+        <button type="button" class="sidebar-item" data-section="orders">
+          <span class="sidebar-item-left"><i data-lucide="shopping-cart" width="18" height="18"></i>Orders</span>
+          <span id="navOrdersCount" class="sidebar-pill hidden">0</span>
+        </button>
+        <button type="button" class="sidebar-item" data-section="account">
+          <span class="sidebar-item-left"><i data-lucide="settings" width="18" height="18"></i>Account</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <strong id="sidebarAdminName">Store Owner</strong>
+          <span id="sidebarAdminEmail"></span>
+        </div>
+        <a href="/" target="_blank" rel="noopener" class="sidebar-item">
+          <span class="sidebar-item-left"><i data-lucide="external-link" width="17" height="17"></i>View Live Store</span>
+        </a>
+        <button id="logoutBtn" type="button" class="sidebar-item">
+          <span class="sidebar-item-left"><i data-lucide="log-out" width="17" height="17"></i>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button id="mobileSidebarOpenBtn" type="button" class="icon-btn mobile-sidebar-btn" aria-label="Open menu">
+            <i data-lucide="menu" width="22" height="22"></i>
+          </button>
+          <h1 id="topbarTitle" class="topbar-title">Overview</h1>
+        </div>
+        <div class="topbar-actions">
+          <a href="/" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+            <i data-lucide="external-link" width="15" height="15"></i>
+            <span class="topbar-btn-text">Live Store</span>
+          </a>
+          <button id="topbarAddProductBtn" type="button" class="btn btn-primary btn-sm">
+            <i data-lucide="plus" width="16" height="16"></i>
+            <span>Add Product</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <!-- OVERVIEW SECTION -->
+        <section id="section-overview"></section>
+
+        <!-- PRODUCTS SECTION -->
+        <section id="section-products" class="hidden"></section>
+
+        <!-- PAGE DETAILS (CMS) SECTION -->
+        <section id="section-pages" class="hidden"></section>
+
+        <!-- ORDERS SECTION -->
+        <section id="section-orders" class="hidden"></section>
+
+        <!-- ACCOUNT SECTION -->
+        <section id="section-account" class="hidden"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- PRODUCT ADD/EDIT MODAL -->
+  <div id="productModal" class="admin-modal-overlay" aria-hidden="true">
+    <div id="productModalBackdrop" class="admin-modal-backdrop"></div>
+    <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+      <div class="admin-modal-header">
+        <h2 id="productModalTitle">Add Product</h2>
+        <button id="productModalCloseBtn" type="button" class="icon-btn" aria-label="Close modal">
+          <i data-lucide="x" width="20" height="20"></i>
+        </button>
+      </div>
+      <form id="productForm" style="display:flex;flex-direction:column;min-height:0;flex:1;">
+        <div class="admin-modal-body">
+          <input type="hidden" id="prodId" />
+
+          <div class="image-uploader">
+            <img id="prodImagePreview" class="upload-preview" src="/images/hero-setup.jpg" alt="Product preview" />
+            <div class="upload-controls">
+              <div class="upload-btn-row">
+                <input id="prodImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden" />
+                <button type="button" id="prodUploadTriggerBtn" class="btn btn-outline btn-sm">
+                  <i data-lucide="upload" width="15" height="15"></i>
+                  Upload Image
+                </button>
+                <span id="prodUploadStatus" class="field-hint">JPG, PNG, WebP or GIF (max 5MB)</span>
+              </div>
+              <label class="field">
+                <span class="field-label">Or paste Image URL</span>
+                <input id="prodImageUrl" type="text" class="input" placeholder="/images/anc-headphones.jpg or https://..." />
+              </label>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <label class="field">
+              <span class="field-label">Product Name *</span>
+              <input id="prodName" type="text" class="input" required placeholder="e.g. Studio ANC Headphones" />
+            </label>
+            <label class="field">
+              <span class="field-label">Category *</span>
+              <select id="prodCategory" class="select" required></select>
+            </label>
+          </div>
+
+          <div class="form-grid-3">
+            <label class="field">
+              <span class="field-label">Price *</span>
+              <input id="prodPrice" type="number" min="0" step="0.01" class="input" required placeholder="149" />
+            </label>
+            <label class="field">
+              <span class="field-label">Compare-at Price</span>
+              <input id="prodComparePrice" type="number" min="0" step="0.01" class="input" placeholder="Optional" />
+            </label>
+            <label class="field">
+              <span class="field-label">Stock Quantity *</span>
+              <input id="prodStock" type="number" min="0" step="1" class="input" required placeholder="20" />
+            </label>
+          </div>
+
+          <div class="form-grid-3">
+            <label class="field">
+              <span class="field-label">Badge Label</span>
+              <input id="prodBadge" type="text" class="input" placeholder="Bestseller, New..." maxlength="32" />
+            </label>
+            <label class="field">
+              <span class="field-label">Rating (1.0 – 5.0)</span>
+              <input id="prodRating" type="number" min="1" max="5" step="0.1" class="input" placeholder="4.8" />
+            </label>
+            <label class="field">
+              <span class="field-label">Reviews Count</span>
+              <input id="prodReviews" type="number" min="0" step="1" class="input" placeholder="0" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field-label">Short Summary</span>
+            <input id="prodShortDesc" type="text" class="input" maxlength="260" placeholder="1-line summary shown on product cards" />
+          </label>
+
+          <label class="field">
+            <span class="field-label">Full Description</span>
+            <textarea id="prodDesc" class="textarea" rows="3" placeholder="Detailed description shown in Quick View modal"></textarea>
+          </label>
+
+          <label class="field">
+            <span class="field-label">Key Specifications (one per line)</span>
+            <textarea id="prodSpecs" class="textarea" rows="3" placeholder="Hybrid ANC up to -42dB&#10;40-hour battery life&#10;USB-C fast charge"></textarea>
+          </label>
+
+          <div class="form-grid-2">
+            <div class="toggle-row">
+              <div>
+                <p class="toggle-title">Visible on Store</p>
+                <p class="toggle-desc">Show this item in the public catalog</p>
+              </div>
+              <label class="switch">
+                <input id="prodActive" type="checkbox" checked />
+                <span class="switch-track"></span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <div>
+                <p class="toggle-title">Featured Product</p>
+                <p class="toggle-desc">Prioritize first in default sort order</p>
+              </div>
+              <label class="switch">
+                <input id="prodFeatured" type="checkbox" />
+                <span class="switch-track"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" id="productModalCancelBtn" class="btn btn-outline">Cancel</button>
+          <button type="submit" id="productSaveBtn" class="btn btn-primary">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRM MODAL -->
+  <div id="deleteModal" class="admin-modal-overlay" aria-hidden="true">
+    <div id="deleteModalBackdrop" class="admin-modal-backdrop"></div>
+    <div class="admin-modal admin-modal-sm" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+      <div class="admin-modal-header">
+        <h2 id="deleteModalTitle">Delete Product?</h2>
+        <button id="deleteModalCloseBtn" type="button" class="icon-btn" aria-label="Close">
+          <i data-lucide="x" width="18" height="18"></i>
+        </button>
+      </div>
+      <div class="admin-modal-body">
+        <p style="margin:0;color:var(--ink-secondary);font-size:14px;">
+          Are you sure you want to permanently remove <strong id="deleteProductName"></strong>? This action cannot be undone.
+        </p>
+      </div>
+      <div class="admin-modal-footer">
+        <button type="button" id="deleteCancelBtn" class="btn btn-outline">Cancel</button>
+        <button type="button" id="deleteConfirmBtn" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY SAVE BAR FOR PAGE DETAILS -->
+  <div id="stickySaveBar" class="sticky-save-bar hidden">
+    <span style="font-size:13.5px;font-weight:500;">You have unsaved storefront changes.</span>
+    <div style="display:flex;gap:8px;">
+      <button type="button" id="discardSettingsBtn" class="btn btn-ghost btn-sm" style="color:#d4dcd7;">Reset</button>
+      <button type="button" id="saveSettingsBarBtn" class="btn btn-primary btn-sm">Save Changes</button>
+    </div>
+  </div>
+
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>
